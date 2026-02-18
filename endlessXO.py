@@ -7,8 +7,12 @@ field_size = [20, 20]
 
 
 def print_field():
+    t = " "
     for i in range(field_size[0]):
-        t = ""
+        t += str(i % 10)
+    print(t)
+    for i in range(field_size[0]):
+        t = str(i % 10)
         for j in range(field_size[1]):
             lt = [j, i]
             if lt in Xfield:
@@ -57,7 +61,10 @@ while running:
         break
     if hod & 1:
         xy = t.split(" ")
-        xy = [int(xy[0]), int(xy[1])]
+        try:
+            xy = [int(xy[0]), int(xy[1])]
+        except ValueError:
+            continue
         if len(xy) == 2:
             if xy in Xfield or xy in Ofield:
                 continue
@@ -71,8 +78,11 @@ while running:
                     break
     else:
         xy = t.split(" ")
-        if len(xy) == 2:
+        try:
             xy = [int(xy[0]), int(xy[1])]
+        except ValueError:
+            continue
+        if len(xy) == 2:
             if xy in Ofield or xy in Xfield:
                 continue
             Xfield.append(xy)
